@@ -1,0 +1,35 @@
+---
+export const prerender = false; // SSR
+import PublicLayout from '../layouts/PublicLayout.astro';
+import CartSlideOver from '../components/ui/CartSlideOver.astro';
+import { cart } from '../stores/cart';
+import { formatPriceCents } from '../lib/utils';
+---
+<PublicLayout>
+  <section class="px-6 py-10">
+    <h1 class="font-serif text-3xl mb-6">Tu carrito</h1>
+    <div class="space-y-4">
+      {cart.get().items.length === 0 ? (
+        <p>Tu carrito está vacío.</p>
+      ) : (
+        <ul class="space-y-3">
+          {cart.get().items.map((i) => (
+            <li class="flex items-center justify-between border-b border-brand-gray/10 pb-2">
+              <div class="flex items-center gap-3">
+                {i.image && <img src={i.image} alt={i.name} class="w-12 h-12 object-cover rounded" />}
+                <div>
+                  <div class="font-medium">{i.name} {i.size && <span class="text-sm text-brand-gray/70">· {i.size}</span>}</div>
+                  <div class="text-sm text-brand-gray/70">{formatPriceCents(i.price)} × {i.quantity}</div>
+                </div>
+              </div>
+              <div class="font-medium">{formatPriceCents(i.price * i.quantity)}</div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+  <CartSlideOver>
+    <p class="text-sm text-brand-gray/70">Gestiona tu carrito desde cualquier página.</p>
+  </CartSlideOver>
+</PublicLayout>

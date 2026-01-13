@@ -1,0 +1,53 @@
+---
+export const prerender = false; // SSR
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { supabaseBrowser } from '../../../lib/supabase';
+const supabase = supabaseBrowser();
+---
+<AdminLayout>
+  <section class="px-6 py-8 max-w-2xl">
+    <h1 class="font-serif text-2xl mb-4">Nuevo Producto</h1>
+    <form id="product-form" class="space-y-4" onsubmit="return false">
+      <input id="name" class="w-full border rounded px-3 py-2" placeholder="Nombre" />
+      <textarea id="description" class="w-full border rounded px-3 py-2" placeholder="Descripción"></textarea>
+      <div class="grid grid-cols-2 gap-3">
+        <input id="price" type="number" class="border rounded px-3 py-2" placeholder="Precio en céntimos" />
+        <input id="stock" type="number" class="border rounded px-3 py-2" placeholder="Stock" />
+      </div>
+      <input id="images" type="file" multiple class="w-full border rounded px-3 py-2" />
+      <button id="submit" class="bg-brand-navy text-white rounded px-4 py-2">Crear</button>
+    </form>
+  </section>
+  <script>
+    const submit = document.getElementById('submit');
+    submit?.addEventListener('click', async () => {
+      const name = (document.getElementById('name') as HTMLInputElement).value;
+      const description = (document.getElementById('description') as HTMLTextAreaElement).value;
+      const price = Number((document.getElementById('price') as HTMLInputElement).value);
+      const stock = Number((document.getElementById('stock') as HTMLInputElement).value);
+      const files = (document.getElementById('images') as HTMLInputElement).files;
+      const paths: string[] = [];
+      if (files && files.length) {
+        for (const file of Array.from(files)) {
+          const filePath = `${Date.now()}_${file.name}`;
+          const { data, error } = await supabase.storage.from('products-images').upload(filePath, file, {
+            contentType: file.type,
+            upsert: false
+          });
+          if (error) { alert(error.message); return; }
+          paths.push(data.path);
+        }
+      }
+      const { data, error } = await supabase.from('products').insert({
+        name,
+        slug: name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)+/g,''),
+        description,
+        price,
+        stock,
+        images: paths.map((p) => supabase.storage.from('products-images').getPublicUrl(p).data.publicUrl)
+      }).select('*').single();
+      if (error) { alert(error.message); }
+      else { location.href = `/admin/productos/${data.id}`; }
+    });
+  </script>
+</AdminLayout>

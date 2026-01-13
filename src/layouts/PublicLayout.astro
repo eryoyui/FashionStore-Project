@@ -1,0 +1,22 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import CartIcon from '../components/islands/CartIcon';
+---
+<BaseLayout title="FashionMarket" description="Moda masculina premium">
+  <header class="flex items-center justify-between px-6 py-4 border-b border-brand-gray/10 bg-white">
+    <a href="/" class="font-serif text-2xl text-brand-navy">FashionMarket</a>
+    <nav class="flex gap-6">
+      <a href="/productos" class="hover:text-brand-navy">Productos</a>
+      <a href="/categoria/camisas" class="hover:text-brand-navy">Camisas</a>
+      <a href="/categoria/pantalones" class="hover:text-brand-navy">Pantalones</a>
+      <a href="/categoria/trajes" class="hover:text-brand-navy">Trajes</a>
+    </nav>
+    <CartIcon client:load />
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer class="px-6 py-10 text-sm text-brand-gray/70 bg-brand-offwhite">
+    © {new Date().getFullYear()} FashionMarket. Todos los derechos reservados.
+  </footer>
+</BaseLayout>

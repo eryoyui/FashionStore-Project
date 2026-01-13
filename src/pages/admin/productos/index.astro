@@ -1,0 +1,35 @@
+---
+export const prerender = false; // SSR
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { supabaseServer } from '../../../lib/supabase';
+const supabase = supabaseServer();
+const { data: products } = await supabase.from('products').select('id,name,slug,price,stock');
+---
+<AdminLayout>
+  <section class="px-6 py-8">
+    <h1 class="font-serif text-2xl mb-4">Productos</h1>
+    <a href="/admin/productos/nuevo" class="inline-block bg-brand-navy text-white px-3 py-2 rounded">Nuevo</a>
+    <table class="mt-6 w-full text-sm">
+      <thead>
+        <tr class="text-left border-b">
+          <th class="py-2">Nombre</th>
+          <th>Slug</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {(products ?? []).map((p) => (
+          <tr class="border-b">
+            <td class="py-2">{p.name}</td>
+            <td>{p.slug}</td>
+            <td>{p.price}</td>
+            <td>{p.stock}</td>
+            <td><a href={`/admin/productos/${p.id}`} class="text-brand-navy">Editar</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+</AdminLayout>

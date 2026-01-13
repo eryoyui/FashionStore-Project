@@ -1,0 +1,15 @@
+---
+import AddToCartButton from '../islands/AddToCartButton';
+import { formatPriceCents } from '../../lib/utils';
+const { product } = Astro.props as { product: { id: string; name: string; slug: string; price: number; image?: string } };
+---
+<article class="bg-white border border-brand-gray/10 rounded-lg overflow-hidden">
+  <a href={`/productos/${product.slug}`} class="block">
+    <img src={product.image ?? '/placeholder.jpg'} alt={product.name} class="w-full aspect-[4/3] object-cover" />
+  </a>
+  <div class="p-4 space-y-2">
+    <h3 class="font-serif text-lg"><a href={`/productos/${product.slug}`}>{product.name}</a></h3>
+    <p class="text-brand-gray/80">{formatPriceCents(product.price)}</p>
+    <AddToCartButton client:load productId={product.id} name={product.name} price={product.price} image={product.image} />
+  </div>
+</article>

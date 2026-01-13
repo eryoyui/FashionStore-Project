@@ -1,0 +1,20 @@
+---
+export const prerender = false; // SSR
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { supabaseServer } from '../../../lib/supabase';
+import { formatPriceCents } from '../../../lib/utils';
+const { id } = Astro.params;
+const supabase = supabaseServer();
+const { data: product } = await supabase.from('products').select('*').eq('id', id).single();
+---
+<AdminLayout>
+  {product ? (
+    <section class="px-6 py-8 max-w-2xl space-y-4">
+      <h1 class="font-serif text-2xl">Editar: {product.name}</h1>
+      <p>Precio: {formatPriceCents(product.price)} · Stock: {product.stock}</p>
+      <p class="text-brand-gray/70">(Implementar formulario de edición)</p>
+    </section>
+  ) : (
+    <section class="px-6 py-8">Producto no encontrado.</section>
+  )}
+</AdminLayout>

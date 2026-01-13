@@ -1,0 +1,34 @@
+---
+import PublicLayout from '../../layouts/PublicLayout.astro';
+import ProductGallery from '../../components/product/ProductGallery.astro';
+import AddToCartButton from '../../components/islands/AddToCartButton';
+import { supabaseServer } from '../../lib/supabase';
+import { formatPriceCents } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const supabase = supabaseServer();
+  const { data: products } = await supabase.from('products').select('slug').limit(200);
+  const paths = (products ?? []).map((p) => ({ params: { slug: p.slug } }));
+  return paths;
+}
+
+const { slug } = Astro.params;
+const supabase = supabaseServer();
+const { data: product } = await supabase.from('products').select('*').eq('slug', slug).single();
+---
+<PublicLayout>
+  {product ? (
+    <section class="px-6 py-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <ProductGallery images={product.images ?? []} />
+      <div>
+        <h1 class="font-serif text-3xl mb-2">{product.name}</h1>
+        <p class="text-brand-gray/70 mb-6">{formatPriceCents(product.price)}</p>
+        <p class="mb-4">{product.description}</p>
+        <p class="text-sm text-brand-gray/70 mb-6">Stock disponible: {product.stock}</p>
+        <AddToCartButton client:load productId={product.id} name={product.name} price={product.price} image={product.images?.[0]} />
+      </div>
+    </section>
+  ) : (
+    <section class="px-6 py-10">Producto no encontrado.</section>
+  )}
+</PublicLayout>

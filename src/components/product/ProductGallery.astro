@@ -1,0 +1,8 @@
+---
+const { images = [] } = Astro.props as { images?: string[] };
+---
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+  {images.map((src) => (
+    <img src={src} alt="Imagen del producto" class="w-full aspect-square object-cover rounded" />
+  ))}
+</div>

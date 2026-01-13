@@ -1,18 +1,20 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
+import react from '@astrojs/react';
 import node from '@astrojs/node';
 
 // Astro 5: configuración híbrida (SSG + SSR)
 export default defineConfig({
-  output: 'hybrid',
+  output: 'static',
   integrations: [
-    tailwind({ applyBaseStyles: true })
+    tailwind({ applyBaseStyles: true }),
+    react()
   ],
   adapter: node({
     mode: 'standalone'
   }),
   server: {
     host: true,
-    port: 4321
+    port: 3301
   }
 });

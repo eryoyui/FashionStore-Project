@@ -1,0 +1,29 @@
+---
+export const prerender = false; // SSR
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { supabaseBrowser } from '../../lib/supabase';
+const supabase = supabaseBrowser();
+---
+<BaseLayout title="Login Admin">
+  <section class="px-6 py-10 max-w-md">
+    <h1 class="font-serif text-2xl mb-6">Acceso Administrador</h1>
+    <form class="space-y-4" onsubmit="return false">
+      <input id="email" type="email" placeholder="Email" class="w-full border border-brand-gray/20 rounded px-3 py-2" />
+      <input id="password" type="password" placeholder="Contraseña" class="w-full border border-brand-gray/20 rounded px-3 py-2" />
+      <button id="submit" class="bg-brand-navy text-white rounded px-4 py-2">Entrar</button>
+    </form>
+  </section>
+  <script>
+    const submit = document.getElementById('submit');
+    submit?.addEventListener('click', async () => {
+      const email = (document.getElementById('email') as HTMLInputElement).value;
+      const password = (document.getElementById('password') as HTMLInputElement).value;
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        alert(error.message);
+      } else {
+        location.href = '/admin';
+      }
+    });
+  </script>
+</BaseLayout>

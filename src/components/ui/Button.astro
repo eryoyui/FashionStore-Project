@@ -1,0 +1,19 @@
+---
+const { href, type = 'button', variant = 'primary', size = 'md' } = Astro.props;
+const base = 'inline-flex items-center justify-center font-medium transition rounded-md';
+const variants = {
+  primary: 'bg-brand-navy text-white hover:bg-brand-navy/90',
+  ghost: 'bg-transparent text-brand-navy hover:bg-brand-navy/10',
+};
+const sizes = {
+  sm: 'text-sm px-3 py-1.5',
+  md: 'text-base px-4 py-2',
+  lg: 'text-lg px-5 py-3',
+};
+const classes = `${base} ${variants[variant] ?? variants.primary} ${sizes[size] ?? sizes.md}`;
+---
+{href ? (
+  <a href={href} class={classes}><slot /></a>
+) : (
+  <button type={type} class={classes}><slot /></button>
+)}

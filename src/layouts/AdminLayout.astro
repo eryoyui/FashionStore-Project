@@ -1,0 +1,18 @@
+---
+import BaseLayout from './BaseLayout.astro';
+---
+<BaseLayout title="Admin · FashionMarket">
+  <div class="min-h-screen grid grid-cols-[220px_1fr]">
+    <aside class="bg-white border-r border-brand-gray/10 p-4">
+      <div class="font-serif text-xl mb-6">Admin</div>
+      <nav class="flex flex-col gap-2">
+        <a href="/admin" class="hover:text-brand-navy">Dashboard</a>
+        <a href="/admin/productos" class="hover:text-brand-navy">Productos</a>
+        <a href="/admin/productos/nuevo" class="hover:text-brand-navy">Nuevo Producto</a>
+      </nav>
+    </aside>
+    <main>
+      <slot />
+    </main>
+  </div>
+</BaseLayout>

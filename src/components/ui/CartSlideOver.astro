@@ -1,0 +1,21 @@
+---
+const { title = 'Tu carrito' } = Astro.props;
+---
+<div id="cart-slide-over" class="fixed inset-y-0 right-0 w-[380px] max-w-full bg-white shadow-2xl border-l border-brand-gray/10 translate-x-full transition-transform z-40">
+  <div class="flex items-center justify-between p-4 border-b border-brand-gray/10">
+    <h2 class="font-serif text-xl">{title}</h2>
+    <button id="cart-close" aria-label="Cerrar" class="text-brand-gray hover:text-brand-navy">✕</button>
+  </div>
+  <div class="p-4 space-y-4">
+    <slot />
+  </div>
+</div>
+<script>
+  const panel = document.getElementById('cart-slide-over');
+  const closeBtn = document.getElementById('cart-close');
+  function setOpen(open) {
+    panel.style.transform = open ? 'translateX(0)' : 'translateX(100%)';
+  }
+  window.addEventListener('cart:toggle', (ev) => setOpen(ev.detail?.open ?? true));
+  closeBtn?.addEventListener('click', () => setOpen(false));
+</script>
